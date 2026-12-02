@@ -42,12 +42,12 @@ h2{font:700 20px "Barlow Condensed",sans-serif;margin:22px 0 8px}
   <div class="clock"><div id="time">--:--:--</div><div id="date"></div></div>
 
   <div class="scan">
-    <label for="kode">Scan barcode di sini boskuu</label>
+    <label for="kode">Scan barcode di sini</label>
     <input id="kode" autocomplete="off" autofocus inputmode="text" aria-describedby="hint">
-    <p class="hint" id="hint">Scan pertama = masuk, scan kedua = pulang. cuma bisa 2 kali scan,scan in dan out,ketik nomor karyawan lalu tekan Enter.</p>
+    <p class="hint" id="hint">Scan pertama = masuk, scan kedua = pulang. Untuk tes tanpa scanner, ketik nomor karyawan lalu tekan Enter.</p>
   </div>
 
-  <div id="res" role="status" aria-live="polite">Bisa langsung scan atau input manual coyyy.</div>
+  <div id="res" role="status" aria-live="polite">Siap menerima scan.</div>
 
   <h2>Scan terakhir</h2>
   <ul id="recent"></ul>
@@ -55,7 +55,7 @@ h2{font:700 20px "Barlow Condensed",sans-serif;margin:22px 0 8px}
 
 <script>
 // Ganti dengan URL Web App dari Google Apps Script (lihat panduan)
-const API_URL = "https://script.google.com/macros/s/AKfycbxH3vNHNHU8imFnNhhSo3gYophxZHVOODCo3FJxhZsMDlYr2PkvTsrYkdcQpJWlt5E/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzKQJmuh5AiBmERmOB1dCV3oFNOQI61ovgirJAeRyUg1A7rzcZBnmy9xgvvSBtoOfo/exec";
 
 const $ = id => document.getElementById(id);
 const input = $("kode");
@@ -109,10 +109,11 @@ async function send(kode) {
     const res = await r.json();
     if (!res.ok) return show("err", "Gagal", res.error || "Coba scan lagi.");
     const jam = n => Number(n).toLocaleString("id-ID", { maximumFractionDigits: 2 }) + " jam";
+    const pot = p => p > 0 ? " (sudah dipotong istirahat " + jam(p) + ")" : "";
     if (res.status === "masuk") { show("ok", res.nama, "MASUK tercatat · " + res.hari + ", " + res.tanggal + " · pukul " + res.jam); recent(res.nama + " (masuk)", res.jam); }
-    else if (res.status === "pulang") { show("ok", res.nama, "PULANG tercatat · masuk " + res.jam_in + ", pulang " + res.jam_out + " · total " + jam(res.total)); recent(res.nama + " (pulang)", res.jam_out); }
+    else if (res.status === "pulang") { show("ok", res.nama, "PULANG tercatat · masuk " + res.jam_in + ", pulang " + res.jam_out + " · total " + jam(res.total) + pot(res.potongan)); recent(res.nama + " (pulang)", res.jam_out); }
     else if (res.status === "terlalu_cepat") show("warn", res.nama, "Sudah scan masuk pukul " + res.jam_in + ". Scan pulang bisa dilakukan sekitar " + res.tunggu + " menit lagi.");
-    else if (res.status === "selesai") show("warn", res.nama, "Hari ini sudah selesai: masuk " + res.jam_in + ", pulang " + res.jam_out + " (" + jam(res.total) + ")");
+    else if (res.status === "selesai") show("warn", res.nama, "Hari ini sudah selesai: masuk " + res.jam_in + ", pulang " + res.jam_out + " · total " + jam(res.total) + pot(res.potongan));
     else show("err", "Tidak terdaftar", "Nomor " + res.kode + " belum ada di data karyawan.");
   } catch (e) {
     show("err", "Tidak terhubung", "Periksa internet dan pengaturan akses Web App (Anyone), lalu scan lagi.");

@@ -3,123 +3,235 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Absensi Karyawan</title>
+<title>Absen Mandiri</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f4;--ink:#14213d;--muted:#5b6678;--line:#cfd6df;--accent:#ffc20e}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
-header{background:var(--ink);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:16px;border-bottom:4px solid var(--accent)}
-header img{height:52px;max-width:140px;object-fit:contain;background:#fff;border-radius:6px;padding:4px}
-header h1{margin:0;font:700 clamp(24px,5vw,36px)/1.1 "Barlow Condensed",sans-serif}
-main{max-width:640px;margin:0 auto;padding:20px}
-.clock{text-align:center;margin:8px 0 18px}
-#time{font:700 clamp(48px,12vw,84px)/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
-#date{color:var(--muted);font-size:18px}
-.scan{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:18px}
-.scan label{display:block;font-weight:600;margin-bottom:6px}
-#kode{width:100%;padding:16px;border:1px solid var(--line);border-radius:6px;font:600 24px Barlow,sans-serif;letter-spacing:.05em}
-#kode:focus{outline:3px solid #2b6cff}
-.hint{color:var(--muted);font-size:14px;margin:8px 0 0}
-#res{margin-top:16px;border-radius:8px;padding:22px;text-align:center;min-height:120px;display:flex;flex-direction:column;justify-content:center;background:#fff;border:1px solid var(--line);color:var(--muted)}
-#res b{display:block;font:700 clamp(30px,7vw,46px)/1.1 "Barlow Condensed",sans-serif}
-#res.ok{background:#e3f4ec;border-color:#1e8e5a;color:#145c3a}
-#res.warn{background:#fff4d6;border-color:#d99a00;color:#6b4a00}
-#res.err{background:#f8e6e7;border-color:#c8373b;color:#8f2226}
-h2{font:700 20px "Barlow Condensed",sans-serif;margin:22px 0 8px}
-#recent{list-style:none;margin:0;padding:0}
-#recent li{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
-#recent .t{color:var(--muted);white-space:nowrap}
+:root{--bg:#eef1f4;--ink:#14213d;--muted:#5b6678;--line:#cfd6df;--accent:#ffc20e;--ok:#145c3a;--bad:#8f2226}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+header{background:var(--ink);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;border-bottom:4px solid var(--accent)}
+header img{height:44px;max-width:120px;object-fit:contain;background:#fff;border-radius:6px;padding:4px}
+header h1{margin:0;font:700 28px/1.1 "Barlow Condensed",sans-serif}
+main{max-width:480px;margin:0 auto;padding:16px}
+.clock{text-align:center;margin:4px 0 14px}
+#time{font:700 54px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}#date{color:var(--muted)}
+section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
+label{display:block;font-weight:600;margin:12px 0 4px}label:first-child{margin-top:0}
+input[type=text],input[type=password]{width:100%;padding:13px;border:1px solid var(--line);border-radius:6px;font:600 18px Barlow,sans-serif}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:400}.chk input{width:20px;height:20px}
+input:focus-visible,button:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.st{padding:10px 12px;border-radius:6px;background:#f1f3f6;color:var(--muted);font-size:15px}
+.st.ok{background:#e3f4ec;color:var(--ok)}.st.err{background:#f8e6e7;color:var(--bad)}
+h2{margin:0 0 8px;font:700 20px "Barlow Condensed",sans-serif}
+.btn{width:100%;padding:13px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font:600 16px Barlow,sans-serif;cursor:pointer;margin-top:10px}
+.btn.main{background:var(--ink);color:#fff}.btn:disabled{opacity:.4;cursor:not-allowed}
+.camwrap{position:relative;margin-top:8px}
+video,#pv{display:block;width:100%;border-radius:8px;background:#000;max-height:380px;object-fit:cover}
+video{transform:scaleX(-1)}
+#res{margin-top:6px;border-radius:8px;padding:18px;text-align:center}
+#res b{display:block;font:700 34px/1.1 "Barlow Condensed",sans-serif}
+#res.ok{background:#e3f4ec;color:var(--ok)}#res.warn{background:#fff4d6;color:#6b4a00}#res.err{background:#f8e6e7;color:var(--bad)}
+.small{font-size:14px;color:var(--muted);margin:8px 0 0}
 </style>
 </head>
 <body>
 <header>
   <!-- Upload file logo ke GitHub dengan nama logo.png (satu folder dengan file ini) -->
   <img src="logo.png" alt="Logo perusahaan" onerror="this.remove()">
-  <h1>Absensi Karyawan Warehouse Sanfu</h1>
+  <h1>Absen Mandiri</h1>
 </header>
 <main>
   <div class="clock"><div id="time">--:--:--</div><div id="date"></div></div>
 
-  <div class="scan">
-    <label for="kode">Scan barcode di sini Abdal kuunn</label>
-    <input id="kode" autocomplete="off" autofocus inputmode="text" aria-describedby="hint">
-    <p class="hint" id="hint">Scan pertama = masuk, scan kedua = pulang. Hanya bisa scan 2 kali,scan in dan scan out.</p>
-  </div>
+  <section>
+    <label for="nomor">Nomor karyawan</label>
+    <input id="nomor" type="text" autocomplete="username" autocapitalize="off" maxlength="20">
+    <label for="pin">PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12">
+    <label class="chk"><input id="ingat" type="checkbox" checked> Ingat saya di HP ini</label>
+  </section>
 
-  <div id="res" role="status" aria-live="polite">Siap menerima scan kaka abdal ahhhhhh.</div>
+  <section>
+    <h2>1. Lokasi</h2>
+    <div id="loc" class="st">Mengambil lokasi…</div>
+    <button type="button" class="btn" id="relok">Perbarui lokasi</button>
+  </section>
 
-  <h2>Scan terakhir</h2>
-  <ul id="recent"></ul>
+  <section>
+    <h2>2. Foto selfie</h2>
+    <div id="camst" class="st">Isi nomor karyawan dan tunggu lokasi, lalu buka kamera.</div>
+    <div class="camwrap">
+      <video id="vid" autoplay playsinline muted hidden></video>
+      <img id="pv" alt="Foto bukti absen" hidden>
+    </div>
+    <button type="button" class="btn" id="open">Buka kamera</button>
+    <button type="button" class="btn main" id="shot" hidden>Ambil foto</button>
+    <button type="button" class="btn" id="again" hidden>Ulangi foto</button>
+    <div id="fb" hidden>
+      <label for="file">Ambil foto lewat kamera HP</label>
+      <input id="file" type="file" accept="image/*" capture="user">
+    </div>
+    <p class="small">Foto otomatis diberi cap tanggal, jam, dan lokasi.</p>
+  </section>
+
+  <button class="btn main" id="go" disabled>Kirim absen</button>
+  <div id="res" hidden role="status" aria-live="polite"></div>
+  <canvas id="snap" hidden></canvas>
 </main>
 
 <script>
-// Ganti dengan URL Web App dari Google Apps Script (lihat panduan)
-const API_URL = "https://script.google.com/macros/s/AKfycbxhHyoZSN_bxL86EQc6H0umzYzWQl8jZwjT_LtXq7sDUOkQGyEOeFvM6gL-Nr7qxsY/exec";
+// Ganti dengan URL Web App dari Google Apps Script (sama dengan di absen.html)
+const API_URL = "https://script.google.com/macros/s/AKfycbyBdbyBPgLbQ9dF5cFoSZZwhfpkHGUGAFhFyKjz6D210mHXFOzTKeBs0KmeCtxWAnA/exec";
 
 const $ = id => document.getElementById(id);
-const input = $("kode");
-let queue = [], busy = false, clearT;
+let offset = 0, gudang = null, pos = null, foto = "", stream = null;
 
+// ---- jam server (supaya cap waktu di foto tidak bisa diubah lewat jam HP) ----
+const nowMs = () => Date.now() + offset;
+function fmtParts(ms) {
+  const p = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false })
+    .formatToParts(new Date(ms)).reduce((a, x) => (a[x.type] = x.value, a), {});
+  if (p.hour === "24") p.hour = "00";
+  return p;
+}
 function tick() {
-  const n = new Date();
-  $("time").textContent = n.toLocaleTimeString("id-ID", { hour12: false }).replace(/\./g, ":");
-  $("date").textContent = n.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const p = fmtParts(nowMs());
+  $("time").textContent = p.hour + ":" + p.minute + ":" + p.second;
+  $("date").textContent = new Date(nowMs()).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long", year: "numeric" });
 }
 setInterval(tick, 1000); tick();
 
-// kursor selalu kembali ke kolom scan supaya scanner langsung bisa dipakai
-const focusIn = () => input.focus();
-document.addEventListener("click", focusIn);
-input.addEventListener("blur", () => setTimeout(focusIn, 100));
-input.addEventListener("keydown", e => {
-  if (e.key !== "Enter") return;
-  e.preventDefault();
-  const v = input.value.trim(); input.value = "";
-  if (v) { queue.push(v); pump(); }
-});
+async function init() {
+  if (API_URL.includes("PASTE_URL")) return;
+  try {
+    const res = await (await fetch(API_URL + "?t=" + Date.now())).json();
+    if (res.ok) { offset = res.server - Date.now(); gudang = res.gudang; tick(); showLoc(); }
+  } catch (e) { /* tetap lanjut; server akan menolak kalau ada masalah */ }
+}
+
+// ---- lokasi ----
+function dist(a, b, c, d) {
+  const R = 6371000, r = x => x * Math.PI / 180, dl = r(c - a), dg = r(d - b);
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dg / 2) ** 2;
+  return Math.round(2 * R * Math.asin(Math.sqrt(h)));
+}
+function showLoc() {
+  const el = $("loc");
+  if (!pos) return;
+  let t = "Akurasi GPS ±" + pos.acc + " m.";
+  el.className = "st";
+  if (gudang) {
+    pos.jarak = dist(pos.lat, pos.lng, gudang.lat, gudang.lng);
+    const ok = pos.jarak <= gudang.radius;
+    t = (ok ? "Dalam area gudang" : "Di luar area gudang") + ": " + pos.jarak + " m dari gudang (batas " + gudang.radius + " m). " + t;
+    el.className = "st " + (ok ? "ok" : "err");
+  } else t = "Lokasi terbaca. " + t;
+  el.textContent = t;
+}
+function locate() {
+  $("loc").className = "st"; $("loc").textContent = "Mengambil lokasi…"; pos = null; check();
+  if (!navigator.geolocation) { $("loc").className = "st err"; $("loc").textContent = "Browser ini tidak mendukung lokasi."; return; }
+  navigator.geolocation.getCurrentPosition(p => {
+    pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy) };
+    showLoc(); check();
+  }, err => {
+    pos = null; $("loc").className = "st err";
+    $("loc").textContent = (err.code === 1 ? "Izin lokasi ditolak. Izinkan akses lokasi untuk halaman ini di pengaturan browser." : "Lokasi tidak bisa diambil. Aktifkan GPS dan coba lagi.");
+    check();
+  }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+}
+$("relok").onclick = locate;
+
+// ---- foto bertanda waktu ----
+function stamp(src, w, h) {
+  const k = Math.min(1, 720 / Math.max(w, h)), cw = Math.round(w * k), ch = Math.round(h * k);
+  const c = $("snap"); c.width = cw; c.height = ch;
+  const g = c.getContext("2d"); g.drawImage(src, 0, 0, cw, ch);
+  const p = fmtParts(nowMs());
+  const lines = ["No. " + $("nomor").value.trim(), p.day + " " + p.month + " " + p.year + "  " + p.hour + ":" + p.minute + ":" + p.second + " WIB"];
+  if (pos) {
+    lines.push("GPS " + pos.lat.toFixed(5) + ", " + pos.lng.toFixed(5) + " (±" + pos.acc + " m)");
+    if (pos.jarak !== undefined) lines.push("Jarak ke gudang: " + pos.jarak + " m");
+  }
+  const fs = Math.max(14, Math.round(cw / 26)), pad = Math.round(fs * 0.6), bh = lines.length * (fs + 4) + pad * 2;
+  g.fillStyle = "rgba(0,0,0,.62)"; g.fillRect(0, ch - bh, cw, bh);
+  g.fillStyle = "#fff"; g.font = "600 " + fs + "px sans-serif";
+  lines.forEach((t, i) => g.fillText(t, pad, ch - bh + pad + fs + i * (fs + 4) - 2));
+  return c.toDataURL("image/jpeg", 0.7);
+}
+function setFoto(dataUrl) {
+  foto = dataUrl.split(",")[1];
+  $("pv").src = dataUrl; $("pv").hidden = false;
+  $("vid").hidden = true; $("shot").hidden = true; $("open").hidden = true; $("again").hidden = false; $("fb").hidden = true;
+  $("camst").className = "st ok"; $("camst").textContent = "Foto siap (ukuran sekitar " + Math.round(foto.length * 0.75 / 1024) + " KB).";
+  stopCam(); check();
+}
+function stopCam() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } }
+function needReady() {
+  if (!$("nomor").value.trim()) { $("camst").className = "st err"; $("camst").textContent = "Isi nomor karyawan dulu."; return false; }
+  if (!pos) { $("camst").className = "st err"; $("camst").textContent = "Tunggu lokasi terbaca dulu."; return false; }
+  return true;
+}
+$("open").onclick = async () => {
+  if (!needReady()) return;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 960 } }, audio: false });
+    $("vid").srcObject = stream; $("vid").hidden = false; $("pv").hidden = true; $("open").hidden = true; $("shot").hidden = false;
+    $("camst").className = "st"; $("camst").textContent = "Hadapkan wajah ke kamera, lalu tekan Ambil foto.";
+  } catch (e) {
+    $("fb").hidden = false; $("camst").className = "st err";
+    $("camst").textContent = "Kamera tidak bisa dibuka langsung. Gunakan tombol di bawah, atau buka halaman ini di Chrome atau Safari.";
+  }
+};
+$("shot").onclick = () => { const v = $("vid"); if (v.videoWidth) setFoto(stamp(v, v.videoWidth, v.videoHeight)); };
+$("again").onclick = () => { foto = ""; $("pv").hidden = true; $("again").hidden = true; $("open").hidden = false; $("camst").className = "st"; $("camst").textContent = "Buka kamera untuk mengambil foto baru."; check(); };
+$("file").onchange = () => {
+  const f = $("file").files[0]; if (!f || !needReady()) return;
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => { setFoto(stamp(img, img.naturalWidth, img.naturalHeight)); URL.revokeObjectURL(url); };
+  img.onerror = () => { URL.revokeObjectURL(url); $("camst").className = "st err"; $("camst").textContent = "Foto tidak bisa dibaca."; };
+  img.src = url;
+};
+
+// ---- kirim ----
+function check() { $("go").disabled = !($("nomor").value.trim() && $("pin").value && pos && foto); }
+["nomor", "pin"].forEach(id => $(id).addEventListener("input", check));
 
 function show(cls, title, sub) {
-  const r = $("res"); r.className = cls; r.innerHTML = "";
+  const r = $("res"); r.className = cls; r.hidden = false; r.innerHTML = "";
   const b = document.createElement("b"); b.textContent = title;
   const s = document.createElement("span"); s.textContent = sub;
-  r.append(b, s);
-  clearTimeout(clearT);
-  clearT = setTimeout(() => { if (!queue.length) { r.className = ""; r.textContent = "Siap menerima scan."; } }, 6000);
+  r.append(b, s); r.scrollIntoView({ behavior: "smooth", block: "center" });
 }
-function recent(text, time) {
-  const li = document.createElement("li");
-  const a = document.createElement("span"); a.textContent = text;
-  const t = document.createElement("span"); t.className = "t"; t.textContent = time;
-  li.append(a, t); $("recent").prepend(li);
-  while ($("recent").children.length > 6) $("recent").lastChild.remove();
-}
+const jam = n => Number(n).toLocaleString("id-ID", { maximumFractionDigits: 2 }) + " jam";
 
-async function pump() {
-  if (busy) return; busy = true;
-  while (queue.length) await send(queue.shift());
-  busy = false;
-}
-
-async function send(kode) {
+$("go").onclick = async () => {
   if (API_URL.includes("PASTE_URL")) return show("err", "URL belum diisi", "URL Web App belum dipasang di file ini.");
-  show("", "Memproses…", kode);
+  $("go").disabled = true; show("", "Mengirim…", "Mohon tunggu sebentar.");
   try {
-    const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ kode }) });
+    const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "absen_hp", nomor: $("nomor").value.trim(), pin: $("pin").value, lat: pos.lat, lng: pos.lng, acc: pos.acc, foto }) });
     const res = await r.json();
-    if (!res.ok) return show("err", "Gagal", res.error || "Coba scan lagi.");
-    const jam = n => Number(n).toLocaleString("id-ID", { maximumFractionDigits: 2 }) + " jam";
-    const pot = p => p > 0 ? " (sudah dipotong istirahat " + jam(p) + ")" : "";
-    if (res.status === "masuk") { show("ok", res.nama, "MASUK tercatat · " + res.hari + ", " + res.tanggal + " · pukul " + res.jam); recent(res.nama + " (masuk)", res.jam); }
-    else if (res.status === "pulang") { show("ok", res.nama, "PULANG tercatat · masuk " + res.jam_in + ", pulang " + res.jam_out + " · total " + jam(res.total) + pot(res.potongan)); recent(res.nama + " (pulang)", res.jam_out); }
-    else if (res.status === "terlalu_cepat") show("warn", res.nama, "Sudah scan masuk pukul " + res.jam_in + ". Scan pulang bisa dilakukan sekitar " + res.tunggu + " menit lagi.");
-    else if (res.status === "selesai") show("warn", res.nama, "Hari ini sudah selesai: masuk " + res.jam_in + ", pulang " + res.jam_out + " · total " + jam(res.total) + pot(res.potongan));
-    else show("err", "Tidak terdaftar", "Nomor " + res.kode + " belum ada di data karyawan.");
-  } catch (e) {
-    show("err", "Tidak terhubung", "Periksa internet dan pengaturan akses Web App (Anyone), lalu scan lagi.");
-  }
-}
-input.focus();
+    if (!res.ok) { show("err", "Gagal", res.error || "Coba lagi."); }
+    else {
+      const extra = res.peringatan ? " " + res.peringatan : "";
+      if (res.status === "masuk") show("ok", res.nama, "MASUK tercatat · " + res.hari + ", " + res.tanggal + " · pukul " + res.jam + extra);
+      else if (res.status === "pulang") show("ok", res.nama, "PULANG tercatat · masuk " + res.jam_in + ", pulang " + res.jam_out + " · total " + jam(res.total) + (res.potongan > 0 ? " (sudah dipotong istirahat " + jam(res.potongan) + ")" : "") + extra);
+      else if (res.status === "terlalu_cepat") show("warn", res.nama, "Sudah absen masuk pukul " + res.jam_in + ". Absen pulang bisa dilakukan sekitar " + res.tunggu + " menit lagi.");
+      else if (res.status === "selesai") show("warn", res.nama, "Hari ini sudah selesai: masuk " + res.jam_in + ", pulang " + res.jam_out + " · total " + jam(res.total));
+      else show("err", "Gagal", "Respon tidak dikenal.");
+      try { // ingat nomor (dan PIN kalau dicentang) di HP ini
+        if ($("ingat").checked) localStorage.setItem("absenhp", JSON.stringify({ n: $("nomor").value.trim(), p: $("pin").value }));
+        else localStorage.removeItem("absenhp");
+      } catch (e) {}
+      if (res.status === "masuk" || res.status === "pulang") { foto = ""; $("pv").hidden = true; $("again").hidden = true; $("open").hidden = false; $("camst").className = "st"; $("camst").textContent = "Foto berikutnya perlu diambil lagi."; }
+    }
+  } catch (e) { show("err", "Tidak terhubung", "Periksa internet lalu coba lagi."); }
+  check();
+};
+
+try { const s = JSON.parse(localStorage.getItem("absenhp") || "null"); if (s) { $("nomor").value = s.n || ""; $("pin").value = s.p || ""; } } catch (e) {}
+init(); locate(); check();
 </script>
 </body>
 </html>
